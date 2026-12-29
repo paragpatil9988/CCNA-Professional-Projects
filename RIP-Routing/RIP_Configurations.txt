@@ -1,0 +1,79 @@
+RIP ROUTING PROJECT
+ROUTER CONFIGURATIONS
+
+
+1. ROUTER0
+
+Interface FastEthernet0/0
+ IP Address: 192.168.1.17
+ Subnet Mask: 255.255.255.248
+
+Interface FastEthernet0/1
+ IP Address: 192.168.1.10
+ Subnet Mask: 255.255.255.248
+
+
+2. ROUTER1 (R1)
+
+hostname R1
+
+ip dhcp pool p1
+ network 192.168.1.0 255.255.255.248
+ default-router 192.168.1.1
+
+interface FastEthernet0/0
+ ip address 192.168.1.1 255.255.255.248
+
+interface FastEthernet0/1
+ ip address 192.168.1.50 255.255.255.248
+
+interface FastEthernet1/0
+ ip address 192.168.1.9 255.255.255.248
+
+router rip
+ version 2
+ network 192.168.1.0
+
+
+3. ROUTER2 (R2)
+
+hostname R2
+
+ip dhcp pool p2
+ network 192.168.1.24 255.255.255.248
+ default-router 192.168.1.25
+
+interface FastEthernet0/0
+ ip address 192.168.1.25 255.255.255.248
+
+interface FastEthernet0/1
+ ip address 192.168.1.33 255.255.255.248
+
+interface FastEthernet1/0
+ ip address 192.168.1.18 255.255.255.248
+
+router rip
+ version 2
+ network 192.168.1.0
+
+
+4. ROUTER3
+
+hostname Router
+
+interface FastEthernet0/0
+ ip address 192.168.1.49 255.255.255.248
+
+interface FastEthernet0/1
+ ip address 192.168.1.42 255.255.255.248
+
+
+5. ROUTER4
+
+hostname Router
+
+interface FastEthernet0/0
+ ip address 192.168.1.41 255.255.255.248
+
+interface FastEthernet0/1
+ ip address 192.168.1.34 255.255.255.248
