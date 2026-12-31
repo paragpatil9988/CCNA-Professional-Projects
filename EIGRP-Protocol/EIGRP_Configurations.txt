@@ -1,0 +1,40 @@
+EIGRP Routing Protocol Configuration
+
+
+ROUTER 1 (R1) CONFIGURATION
+
+hostname R1
+
+ip dhcp pool p1
+ network 10.0.0.0 255.0.0.0
+ default-router 10.0.0.1
+
+interface FastEthernet0/0
+ ip address 10.0.0.1 255.0.0.0
+ 
+ interface FastEthernet0/1
+ ip address 180.180.0.1 255.255.0.0
+ 
+ router eigrp 100
+ network 10.0.0.0
+ network 180.180.0.0
+
+
+ROUTER 2 (R2) CONFIGURATION
+
+hostname R2
+
+ip dhcp pool p2
+ network 192.168.1.0 255.255.255.0
+ default-router 192.168.1.1
+
+interface FastEthernet0/0
+ ip address 180.180.0.2 255.255.0.0
+ 
+ interface FastEthernet0/1
+ ip address 192.168.1.1 255.255.255.0
+ 
+ router eigrp 100
+ network 192.168.1.0
+ network 180.180.0.0
+ 
